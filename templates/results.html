@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card main-card p-5 mx-auto upload-card">
+
+    <h5 class="text-center mb-2 txt-color">Segmented Scans</h5>
+    <p class="text-center text-muted txt-size">These results assist radiologists in identifying tumor boundaries.</p>
+
+    <div class="row mt-4">
+        {% if result %}
+        <div class="mb-4 text-center">
+            <img src="{{ result.output_path }}" class="result-thumb">
+
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ result.output_path }}" target="_blank" class="link-small">View Image</a>
+                <a href="{{ result.output_path }}" download="{{ result.output_path }}" class="link-small">Download</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <button class="submit-btn mx-auto d-block mt-3" id="new-scans-btn">
+        Try with New Scans
+    </button>
+
+
+</div>
+
+<script>
+    const newScansBtn = document.getElementById("new-scans-btn")
+    newScansBtn.addEventListener("click", () => {
+        window.location.href = "{{url_for('Uploads.render_uploads_page')}}"
+    })
+</script>
+
+{% endblock %}
